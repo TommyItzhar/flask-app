@@ -1,6 +1,5 @@
 name: CI Pipeline
 
-# Trigger on every push
 on:
   push:
     branches:
@@ -39,5 +38,10 @@ jobs:
           password: ${{ secrets.DOCKER_PASSWORD }}
 
       # 6️⃣ Build and push Docker image
-      - name: Build and pus
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/flask-app:${{ github.sha }}
 
